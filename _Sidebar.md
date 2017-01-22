@@ -1,5 +1,3 @@
-teste 1
+[Why should I use the tlmbht?](https://github.com/hugomilan/tlmbht/wiki/Why-should-I-use-the-tlmbht)
 
-teste 2
-
-teste 3
+[Validation and Tutorial](https://github.com/hugomilan/tlmbht/wiki/Validation)
