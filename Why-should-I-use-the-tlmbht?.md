@@ -14,7 +14,7 @@ b) Fast calculations because the solutions are obtained using matrix multiplicat
 
 c) Accurate results.
 
-Git it a try. Download now the software for free (see how [here](https://github.com/hugomilan/tlmbht/blob/master/README.md)) and use the [validation](https://github.com/hugomilan/tlmbht/wiki/Validation) procedure to see how fast and accurate the TLM can be.
+Git it a try. Download now the software for free (see how [here](https://github.com/hugomilan/tlmbht/blob/master/README.md)) and go to the [validation and tutorial](https://github.com/hugomilan/tlmbht/wiki/Validation-and-Tutorial) to see how fast and accurate the TLM can be.
 
 # 2) What can I solve with it?
 
