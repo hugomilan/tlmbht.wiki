@@ -14,7 +14,7 @@ Note that we are building up on the problem description of the [validation and t
 
 Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is plate_4BC.geo. Note in the script file that we put 'Physical tags' in the Surface geometry and in the Lines. We did this so that we can tell tlmbht which tag is for a material (number 7) and which tag is for boundary (number 8, 9, 10, and 11).
 
-![Geometry of the problem draw in gmsh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Geometry.png "Geometry of the problem draw in gmsh")
+![Geometry of the problem drawn in gmsh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Geometry.png "Geometry of the problem draw in gmsh")
 
 Now we are ready to create the mesh.
 
