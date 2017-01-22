@@ -34,14 +34,31 @@ The description of the problem is the file is /validation/generalDiffusion/1D/Li
 
 In the Material header, you set the values of the material variables, such as density, specific heat, etc. After you finish this tutorial, try to change the value of the 'blood perfusion' and observe what happens with the temperature profile of the solution.
 
-In the Boundary header, you set what boundary that tag is and its values. 
+In the Boundary header, you set what boundary that tag is and its values. You may try after finishing this tutorial different values for the boundary conditions or even different boundaries (such as convection and heat flux). See the Equation header for how to use other boundary types.
+
+If you want more information in how to configure the case file, go to [How to configure a case file.](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
 
 ### 4) Solve the problem.
 
-Simply type `tlmbht` in the folder that has the case.tlm file.
+If you have the tlmbht binary in your path environment, simply type `tlmbht cpennes1Li.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/1D/Line/ and then type `./tlmbht cpennes1Li.tlm`. In some seconds, the calculation will be done.
+
+If you want to see what is going on internally, you may run tlmbht with --verbose. If you want to see how long does it take to run tlmbht, you may run it with --timing. The command to run with both is simply `tlmbht cpennes1Li.tlm --verbose --timing`.
+
+Now we are ready to visualize the output and compare what the TLM predictions with an analytical prediction.
 
 ### 5) Visualize the output.
 
-You will need other software to visualize the output. Currently supported is the Octave/Matlab data output (but you can ask to include support to your favorite software by [opening an issue](https://github.com/hugomilan/tlmbht/issues)).
+After you have run tlmbht, it created the output file /validation/generalDiffusion/1D/Line/cpennes1Li.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/1D/Line/vpennes1Li.m, which calls the analytical solver function D1_BHE_f.m.
+
+This part should be as simple as opening vpennes1Li.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.077 % and the mean heat flux error was 0.48 %.
+
+You may note in the heat flux plot that there is a left most point with positive values while all the other points have negative values. This is because this is the point at the boundary and it represents heat flux going from the medium to that boundary. The negative values are representing the heat fluxes going into the direction of the higher temperature value, which means that the medium is acquiring, and not loosing, heat, as we would expect from our problem.
+
+![Line Result](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Pennes_Result.png?raw=true "1D Line Pennes Result")
+
 
 ### Done!
+
+I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cpennes.tlm) and see what happens. Remember that if you change any parameter in the cpennes.tlm file you will need to do the same in the vpennes1Li.m file. Except for time and space positions, they are not linked.
+
+If you want to, you can move to the [validation and tutorial for Pennes 2D using Triangles.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-2D)

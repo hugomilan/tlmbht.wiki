@@ -4,6 +4,8 @@
 
 ### [Click here if you want to go through the validation and tutorial.](https://github.com/hugomilan/tlmbht/wiki/Validation-and-Tutorial)
 
+### [Click here if you want to know how to configure a case file](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
+
 ## How to use the tlmbht
 
 It is simple to use tlmbht! We need 5 steps:
