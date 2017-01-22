@@ -52,7 +52,7 @@ After you have run tlmbht, it created the output file /validation/generalDiffusi
 
 This part should be as simple as opening vdiff1Li.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.11 % and the mean heat flux error was 0.32 %.
 
-You may note in the heat flux plot that there is a left most point with positive values while all the other points have negative values. This is because this is the point at the boundary and it represents heat flux going from the medium to that boundary. The negative values are representing the heat fluxes going into the direction of the higher temperature value, which means that the medium is acquiring, and not loosing, heat, as we would expect from our problem.
+You may note in the flux plot that there is a left most point with positive values while the closer points have negative values. This is because this is the point at the boundary and it represents flux going from the medium to that boundary. The negative values are representing the fluxes going into the direction of the lower concentration value boundary. Here, we observe that the core of the medium is acquiring concentration, which might not seem logical since this is the higher concentration boundary. However, we have a high intensity source (see cdiff1Li.tlm) that increases the concentration in the medium in a way that the concentration in the medium is higher than the concentration in both boundaries.
 
 ![Line Result](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Result.png?raw=true "1D Line Diffusion Result")
 
@@ -61,7 +61,7 @@ You are not satisfied with this accuracy? Well... this is a numerical method; we
 
 ### Done!
 
-I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cheat.tlm) and see what happens. Remember that if you change any parameter in the cdiff1Li.tlm file you will need to do the same in the vdiff1Li.m file. Except for time and space positions, they are not linked.
+I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cdiff1Li.tlm) and see what happens. Remember that if you change any parameter in the cdiff1Li.tlm file you will need to do the same in the vdiff1Li.m file. Except for time and space positions, they are not linked.
 
 Remember: you are using a powerful numerical solver. You do not need to be constrained by solutions that can be solved analytically. Explore! Try different boundary conditions, include more materials, etc. Make this problem more realistic!
 

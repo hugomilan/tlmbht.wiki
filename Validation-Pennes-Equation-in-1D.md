@@ -60,7 +60,7 @@ You are not satisfied with this accuracy? Well... this is a numerical method; we
 
 ### Done!
 
-I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cpennes.tlm) and see what happens. Remember that if you change any parameter in the cpennes1Li.tlm file you will need to do the same in the vpennes1Li.m file. Except for time and space positions, they are not linked.
+I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cpennes1Li.tlm) and see what happens. Remember that if you change any parameter in the cpennes1Li.tlm file you will need to do the same in the vpennes1Li.m file. Except for time and space positions, they are not linked.
 
 Remember: you are using a powerful numerical solver. You do not need to be constrained by solutions that can be solved analytically. Explore! Try different boundary conditions, include more materials, etc. Make this problem more realistic!
 
