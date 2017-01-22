@@ -1,4 +1,4 @@
-Here, I will show you how you can validate the TLM method to solve the Pennes equation in 1D using the element Line.
+Here, I will walk you through in how to use the TLM method to solve the Pennes equation in 1D with the element Line and we will also validated the tlmbht predictions using an analytical solution.
 
 Everything you need is available in the folder /validation/generalDiffusion/1D/Line. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/1D/Line). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
 
@@ -6,7 +6,7 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 ### 1) Create the geometry of the problem.
 
-We will consider a simple one-dimensional problem that has analytical solution shown below.
+We will consider a simple one-dimensional problem that has analytical solution. In this problem, we will include the effect of blood perfusion, metabolic heat generation, and two constant temperatures boundary conditions. The problem geometry is shown below.
 
 ![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Pennes_Problem.png?raw=true "Geometry of the problem")
 
@@ -34,7 +34,7 @@ The description of the problem is the file is /validation/generalDiffusion/1D/Li
 
 In the Material header, you set the values of the material variables, such as density, specific heat, etc. After you finish this tutorial, try to change the value of the 'blood perfusion' and observe what happens with the temperature profile of the solution.
 
-In the Boundary header, you set what boundary that tag is and its values. You may try after finishing this tutorial different values for the boundary conditions or even different boundaries (such as convection and heat flux). See the Equation header for how to use other boundary types.
+In the Boundary header, you set what boundary that tag is and its values. After finishing this tutorial, you may try different values for the boundary conditions or even different boundaries (such as convection and heat flux). See the Equation header for how to use other boundary types.
 
 If you want more information in how to configure the case file, go to [How to configure a case file.](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
 
@@ -56,9 +56,12 @@ You may note in the heat flux plot that there is a left most point with positive
 
 ![Line Result](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Pennes_Result.png?raw=true "1D Line Pennes Result")
 
+You are not satisfied with this accuracy? Well... this is a numerical method; we will never get the same exact numbers as the analytical solution gives. Besides, this analytical solution is based on a infinity sum and, by default, the script vheat1Li.m only considers the first 50 terms. If you insist, you can try to increase the number of terms in the analytical solution. Then, as it is true for numerical methods, you can try to increase the number of elements and/or decrease the time-step.
 
 ### Done!
 
-I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cpennes.tlm) and see what happens. Remember that if you change any parameter in the cpennes.tlm file you will need to do the same in the vpennes1Li.m file. Except for time and space positions, they are not linked.
+I hope you have enjoyed this validation/tutorial section! You may now try to change the case file (cpennes.tlm) and see what happens. Remember that if you change any parameter in the cpennes1Li.tlm file you will need to do the same in the vpennes1Li.m file. Except for time and space positions, they are not linked.
 
-If you want to, you can move to the [validation and tutorial for Pennes 2D using Triangles.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-2D)
+Remember: you are using a powerful numerical solver. You do not need to be constrained by solutions that can be solved analytically. Explore! Try different boundary conditions, include more materials, etc. Make this problem more realistic!
+
+If you want to, you can move to the [validation and tutorial for Pennes 2D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-2D)

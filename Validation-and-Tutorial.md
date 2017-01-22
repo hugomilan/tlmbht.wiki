@@ -1,4 +1,4 @@
-Here you will find links to test and perform validation of the TLM method. This can also help you get familiarity with the software tlmbht. The following validations are possible:
+Here you will find links to tutorials and validation of the TLM method. This can also help you get familiarity with the software tlmbht. The tutorials for the diffusion equation, heat equation, and Pennes equation are very similar to each other. That should be enough to go through the tutorial for only one these equation--chose the one you are more comfortable with.
 
 ## Diffusion equation
 
