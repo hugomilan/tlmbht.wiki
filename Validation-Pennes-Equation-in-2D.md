@@ -8,7 +8,7 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 We will consider a simple two-dimensional problem that has analytical solution. In this problem, we will include the effect of blood perfusion, metabolic heat generation, two constant temperatures boundary conditions, one constant heat flux boundary condition, and one adiabatic boundary condition. The problem geometry is shown below.
 
-![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Pennes_Problem.png?raw=true "Geometry of the problem")
+![Geometry of the problem2](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Pennes_Problem.png?raw=true "Geometry of the problem1")
 
 Note that we are building up on the problem description of the [validation and tutorial for Pennes 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D) This problem may represent the increase in temperature when the human skin gets in contact with two hot surface (where one we simplify as a fixed temperature T<sub>S</sub> and the other we considered as a constant heat flux q<sup>''</sup>). The core is also considered at a fix temperature (T<sub>C</sub>).
 
