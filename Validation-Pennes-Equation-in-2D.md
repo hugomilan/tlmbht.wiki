@@ -10,7 +10,7 @@ We will consider a simple two-dimensional problem that has analytical solution. 
 
 ![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Pennes_Problem.png?raw=true "Geometry of the problem")
 
-Note that we are building up on the problem description of the [validation and tutorial for Pennes 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D) This problem may represent the increase in temperature when the human skin gets in contact with two hot surface (where one we simplify as a fixed temperature T<sub>S</sub> and the other we considered as a constant heat flux q<sup>''<\sup>). The core is also considered at a fix temperature (T<sub>C</sub>).
+Note that we are building up on the problem description of the [validation and tutorial for Pennes 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D) This problem may represent the increase in temperature when the human skin gets in contact with two hot surface (where one we simplify as a fixed temperature T<sub>S</sub> and the other we considered as a constant heat flux q<sup>''</sup>). The core is also considered at a fix temperature (T<sub>C</sub>).
 
 Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/2D/TriangleNode/plate_4BC.geo. Note in the script file that we put 'Physical tags' in the Surface geometry and in the Lines. We did this so that we can tell tlmbht which tag is for a material (number 7) and which tag is for boundary (number 8, 9, 10, and 11).
 
@@ -20,7 +20,7 @@ Now we are ready to create the mesh.
 
 ### 2) Create the mesh of the problem.
 
-The mesh was easily created using gmsh/Mesh/2D and Refined by Splitting. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/2D/TriangleNode/plate_4BC_682e.tbn It contains 374 points (vertices), 64 line segments, and 682 triangles (elements).
+The mesh was easily created using gmsh/Mesh/2D and Refined by Splitting. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/2D/TriangleNode/plate_4BC_682e.tbn. It contains 374 points (vertices), 64 line segments, and 682 triangles (elements).
 
 ![Triangle mesh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Mesh.png?raw=true "2D Triangle Mesh")
 
@@ -28,7 +28,7 @@ Now we are ready to create the description of the problem
 
 ### 3) Create the description of the problem.
 
-The description of the problem is the file is /validation/generalDiffusion/2D/Trangle/cpennes2Tr.tlm. The script file is a text file. In particular, this script is long because you will see explanations in how to use it along with all the available options. I would like to emphasis only two headers, which you are more likely to change if you want to test different inputs with this script latter: Material and Boundary.
+The description of the problem is in the file cpennes2Tr.tlm. The script file is a text file. In particular, this script is long because you will see explanations in how to use it along with all the available options. I would like to emphasis only two headers, which you are more likely to change if you want to test different inputs with this script latter: Material and Boundary.
 
 In the Material header, you set the values of the material variables, such as density, specific heat, etc. After you finish this tutorial, try to change the value of the 'blood perfusion' and observe what happens with the temperature profile of the solution.
 
@@ -46,9 +46,9 @@ Now we are ready to visualize the output and compare what the TLM predictions wi
 
 ### 5) Visualize the output.
 
-After you have run tlmbht, it created the output file /validation/generalDiffusion/2D/TriangleNode/cpennes2Tr.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/2D/TriangleNode/vpennes2Tr.m, which calls the analytical solver function D2_BHE_f.m.
+After you have run tlmbht, it created the output file cpennes2Tr.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is in the file vpennes2Tr.m, which calls the analytical solver function D2_BHE_f.m.
 
-This part should be as simple as opening vpenneswTr.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.74 % and the mean heat flux difference was 2266 W/m<sup>2<\sup> (which correspond to a fraction of 0.02 of the input heat flux). In this problem, the mean heat flux error is not a viable validation variable because the heat flux is close to zero in some parts of the mesh and, hence, very small differences yields very large percentage errors.
+This part should be as simple as opening vpennes2Tr.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.74 % and the mean heat flux difference was 2298 W/m<sup>2<\sup> (which correspond to a fraction of 0.02 of the input heat flux). In this problem, the mean heat flux error is not a viable validation variable because the heat flux is close to zero in some parts of the mesh and, hence, very small differences yields very large percentage errors.
 
 ![Triangle Result](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Pennes_Result.png?raw=true "2D Triangle Pennes Result")
 
