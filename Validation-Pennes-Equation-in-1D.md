@@ -8,8 +8,7 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/1D/Line/line_2BC.geo. You can see in the script file that you put 'Physical tags' in the Line element and in the Points. We did this so that we can tell tlmbht which tag is element (number 10) and which tag is boundary (number 20 and 21).
 
-![alt text](https://github.com/hugomilan/tlmbht/src/miscellaneous/images/1D_Line_Geometry.png "1D Line Geometry")
-
+![Line geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Geometry.png?raw=true "1D Line Geometry")
 
 ### 2) Create the mesh of the problem.
 
