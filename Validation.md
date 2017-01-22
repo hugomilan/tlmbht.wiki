@@ -22,4 +22,4 @@ Here you will find links to test and perform validation of the TLM method. This 
 
 ## [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-2D)
 
-## [Three-dimensions using the element tetrahedron]](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-3D)
+## [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-3D)
