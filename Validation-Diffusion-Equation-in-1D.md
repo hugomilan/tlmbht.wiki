@@ -1,6 +1,6 @@
 Here, I will walk you through in how to use the TLM method to solve the Diffusion equation in 1D with the element Line and we will also validated the tlmbht predictions using an analytical solution.
 
-Everything you need is available in the folder /validation/generalDiffusion/1D/Line. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/1D/Line). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
+Everything you need is available in the folder /validation/generalDiffusion/1D/LineNode. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/1D/LineNode). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
 
 We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wiki).
 
@@ -14,7 +14,7 @@ We assume that there is no flux of concentration through the sides of the proble
 
 ![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem_Simplified.png?raw=true "Geometry of the problem")
 
-Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/1D/Line/line_2BC.geo. Note in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh small line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is to for a material (number 10) and which tag is for boundary (number 20 and 21).
+Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/1D/LineNode/line_2BC.geo. Note in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh small line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is to for a material (number 10) and which tag is for boundary (number 20 and 21).
 
 ![Line geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Geometry.png?raw=true "1D Line Geometry")
 
@@ -22,7 +22,7 @@ Now we are ready to create the mesh.
 
 ### 2) Create the mesh of the problem.
 
-The mesh was easily created using gmsh/Mesh/1D. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/1D/Line/line_2BC.tbn It contains 48 points (vertices) and 47 line segments (elements). You can also see that the line segments are shorter (the mesh is denser) near the point that we set a smaller size.
+The mesh was easily created using gmsh/Mesh/1D. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/1D/LineNode/line_2BC.tbn It contains 48 points (vertices) and 47 line segments (elements). You can also see that the line segments are shorter (the mesh is denser) near the point that we set a smaller size.
 
 ![Line mesh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Mesh.png?raw=true "1D Line Mesh")
 
@@ -30,7 +30,7 @@ Now we are ready to create the description of the problem
 
 ### 3) Create the description of the problem.
 
-The description of the problem is the file is /validation/generalDiffusion/1D/Line/cdiff1Li.tlm. The script file is a text file. In particular, this script is long because you will see explanations in how to use it along with all the available options. I would like to emphasis only two headers, which you are more likely to change if you want to test different inputs with this script latter: Material and Boundary.
+The description of the problem is the file is /validation/generalDiffusion/1D/LineNode/cdiff1Li.tlm. The script file is a text file. In particular, this script is long because you will see explanations in how to use it along with all the available options. I would like to emphasis only two headers, which you are more likely to change if you want to test different inputs with this script latter: Material and Boundary.
 
 In the Material header, you set the values of the material variables, such as diffusivity. After you finish this tutorial, try to change the value of the 'source' and observe what happens with the concentration profile of the solution.
 
@@ -40,7 +40,7 @@ If you want more information in how to configure the case file, go to [How to co
 
 ### 4) Solve the problem.
 
-If you have the tlmbht binary in your path environment, simply type `tlmbht cdiff1Li.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/1D/Line/ and then type `./tlmbht cdiff1Li.tlm`. In some seconds, the calculation will be done.
+If you have the tlmbht binary in your path environment, simply type `tlmbht cdiff1Li.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/1D/LineNode/ and then type `./tlmbht cdiff1Li.tlm`. In some seconds, the calculation will be done.
 
 If you want to see what is going on internally, you may run tlmbht with --verbose. If you want to see how long does it take to run tlmbht, you may run it with --timing. The command to run with both is simply `tlmbht cdiff1Li.tlm --verbose --timing`.
 
@@ -48,7 +48,7 @@ Now we are ready to visualize the output and compare what the TLM predictions wi
 
 ### 5) Visualize the output.
 
-After you have run tlmbht, it created the output file /validation/generalDiffusion/1D/Line/cdiff1Li.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/1D/Line/vdiff1Li.m, which calls the analytical solver function D1_HEAT_f.m.
+After you have run tlmbht, it created the output file /validation/generalDiffusion/1D/LineNode/cdiff1Li.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/1D/LineNode/vdiff1Li.m, which calls the analytical solver function D1_HEAT_f.m.
 
 This part should be as simple as opening vdiff1Li.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.11 % and the mean heat flux error was 0.32 %.
 
