@@ -1,6 +1,6 @@
 Here, I will walk you through in how to use the TLM method to solve the Pennes equation in 2D with the element Triangle and we will also validated the tlmbht predictions using an analytical solution.
 
-Everything you need is available in the folder /validation/generalDiffusion/2D/Triangle. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/2D/Triangle). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
+Everything you need is available in the folder /validation/generalDiffusion/2D/TriangleNode. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/2D/TriangleNode). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
 
 We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wiki).
 
@@ -10,17 +10,17 @@ We will consider a simple two-dimensional problem that has analytical solution. 
 
 ![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Pennes_Problem.png?raw=true "Geometry of the problem")
 
-Note that we are building up on the problem description of the [validation and tutorial for Pennes 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D). This problem may represent the increase in temperature when the human skin gets in contact with two hot surface (where one we simplify as a fixed temperature T<sub>S</sub> and the other we considered as a constant heat flux q). The core is also considered at a fix temperature (T<sub>C</sub>).
+Note that we are building up on the problem description of the [validation and tutorial for Pennes 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D) This problem may represent the increase in temperature when the human skin gets in contact with two hot surface (where one we simplify as a fixed temperature T<sub>S</sub> and the other we considered as a constant heat flux q<sup>''<\sup>). The core is also considered at a fix temperature (T<sub>C</sub>).
 
-Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/2D/Triangle/plate_4BC.geo. Note in the script file that we put 'Physical tags' in the Surface geometry and in the Lines. We did this so that we can tell tlmbht which tag is to for a material (number 7) and which tag is for boundary (number 8, 9, 10, and 11).
+Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/2D/TriangleNode/plate_4BC.geo. Note in the script file that we put 'Physical tags' in the Surface geometry and in the Lines. We did this so that we can tell tlmbht which tag is for a material (number 7) and which tag is for boundary (number 8, 9, 10, and 11).
 
-![Line geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Geometry.png?raw=true "1D Line Geometry")
+![Triangle geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Geometry.png "2D Triangle Geometry")
 
 Now we are ready to create the mesh.
 
 ### 2) Create the mesh of the problem.
 
-The mesh was easily created using gmsh/Mesh/2D and Refined by Splitting. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/1D/Line/plate_4BC_682e.tbn It contains 374 points (vertices), 64 line segments, and 682 triangles (elements).
+The mesh was easily created using gmsh/Mesh/2D and Refined by Splitting. The mesh file (already converted to tlmbht native mesh format) is /validation/generalDiffusion/2D/TriangleNode/plate_4BC_682e.tbn It contains 374 points (vertices), 64 line segments, and 682 triangles (elements).
 
 ![Triangle mesh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Mesh.png?raw=true "2D Triangle Mesh")
 
@@ -38,7 +38,7 @@ If you want more information in how to configure the case file, go to [How to co
 
 ### 4) Solve the problem.
 
-If you have the tlmbht binary in your path environment, simply type `tlmbht cpennes2Tr.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/2D/Triangle/ and then type `./tlmbht cpennes2Tr.tlm`. In some seconds, the calculation will be done.
+If you have the tlmbht binary in your path environment, simply type `tlmbht cpennes2Tr.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/2D/TriangleNode/ and then type `./tlmbht cpennes2Tr.tlm`. In some seconds, the calculation will be done.
 
 If you want to see what is going on internally, you may run tlmbht with --verbose. If you want to see how long does it take to run tlmbht, you may run it with --timing. The command to run with both is simply `tlmbht cpennes2Tr.tlm --verbose --timing`.
 
@@ -46,7 +46,7 @@ Now we are ready to visualize the output and compare what the TLM predictions wi
 
 ### 5) Visualize the output.
 
-After you have run tlmbht, it created the output file /validation/generalDiffusion/2D/Triangle/cpennes2Tr.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/2D/Triangle/vpennes2Tr.m, which calls the analytical solver function D2_BHE_f.m.
+After you have run tlmbht, it created the output file /validation/generalDiffusion/2D/TriangleNode/cpennes2Tr.m. In this tutorial, you do not need to worry about this file. We will run a script that automatically loads the data into Octave/Matlab. The script is the file /validation/generalDiffusion/2D/TriangleNode/vpennes2Tr.m, which calls the analytical solver function D2_BHE_f.m.
 
 This part should be as simple as opening vpenneswTr.m and running it (press key F5). It will show you two plots and textual information. The figure below shows the two plots and part of the textual information. Temperature is shown in the left figure and heat flux is shown on the right figure. The analytical predictions are shown in blue, the tlmbht predictions are shown in red, and the green shows the difference of the calculated heat fluxes. In the temperature plots, asterisks represent temperatures calculated at the center of the TLM nodes and the circles represent the temperatures calculated between nodes. You can see that the predictions are almost identical, which you can confirm by looking at the textual information that tells you that the mean temperature error was 0.74 % and the mean heat flux difference was 2266 W/m<sup>2<\sup> (which correspond to a fraction of 0.02 of the input heat flux). In this problem, the mean heat flux error is not a viable validation variable because the heat flux is close to zero in some parts of the mesh and, hence, very small differences yields very large percentage errors.
 
