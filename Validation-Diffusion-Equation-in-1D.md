@@ -14,7 +14,7 @@ We assume that there is no flux of concentration through the sides of the proble
 
 ![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem_Simplified.png?raw=true "Geometry of the problem")
 
-Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/1D/Line/line_2BC.geo. Not in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh small line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is to for a material (number 10) and which tag is for boundary (number 20 and 21).
+Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is /validation/generalDiffusion/1D/Line/line_2BC.geo. Note in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh small line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is to for a material (number 10) and which tag is for boundary (number 20 and 21).
 
 ![Line geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Geometry.png?raw=true "1D Line Geometry")
 
@@ -32,7 +32,7 @@ Now we are ready to create the description of the problem
 
 The description of the problem is the file is /validation/generalDiffusion/1D/Line/cdiff1Li.tlm. The script file is a text file. In particular, this script is long because you will see explanations in how to use it along with all the available options. I would like to emphasis only two headers, which you are more likely to change if you want to test different inputs with this script latter: Material and Boundary.
 
-In the Material header, you set the values of the material variables, such as density, specific heat, etc. After you finish this tutorial, try to change the value of the 'source' and observe what happens with the concentration profile of the solution.
+In the Material header, you set the values of the material variables, such as diffusivity. After you finish this tutorial, try to change the value of the 'source' and observe what happens with the concentration profile of the solution.
 
 In the Boundary header, you set what boundary that tag is and its values. After finishing this tutorial, you may try different values for the boundary conditions or even different boundaries (such as convection and flux). See the Equation header for how to use other boundary types.
 
@@ -57,7 +57,7 @@ You may note in the flux plot that there is a left most point with positive valu
 ![Line Result](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Result.png?raw=true "1D Line Diffusion Result")
 
 
-You are not satisfied with this accuracy? Well... this is a numerical method; we will never get the same exact numbers as the analytical solution gives. Besides, this analytical solution is based on a infinity sum and, by default, the script vheat1Li.m only considers the first 50 terms. If you insist, you can try to increase the number of terms in the analytical solution. Then, as it is true for numerical methods, you can try to increase the number of elements and/or decrease the time-step.
+You are not satisfied with this accuracy? Well... this is a numerical method; we will never get the same exact numbers as the analytical solution gives. Besides, this analytical solution is based on a infinity sum and, by default, the script vdiff1Li.m only considers the first 50 terms. If you insist, you can try to increase the number of terms in the analytical solution. Then, as it is true for numerical methods, you can try to increase the number of elements and/or decrease the time-step.
 
 ### Done!
 
