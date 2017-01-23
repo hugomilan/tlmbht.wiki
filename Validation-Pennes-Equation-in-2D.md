@@ -1,6 +1,6 @@
 Here, I will walk you through in how to use the TLM method to solve the Pennes equation in 2D with the element Triangle and we will also validated the tlmbht predictions using an analytical solution.
 
-Everything you need is available in the folder /validation/generalDiffusion/2D/TriangleNode. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/validation/generalDiffusion/2D/TriangleNode). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
+Everything you need is available in the folder /vte/generalDiffusion/2D/TriangleNode. This folder was downloaded when you download the source files. If you did not download the source files, you can download it from [here](https://github.com/hugomilan/tlmbht/tree/master/vte/generalDiffusion/2D/TriangleNode). If you do not want to, you do not need to download or install anything--all the relevant outputs will be shown here. If you want to download tlmbht, go to [releases](https://github.com/hugomilan/tlmbht/releases) and get the most update version of tlmbht.
 
 We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wiki).
 
@@ -38,7 +38,7 @@ If you want more information in how to configure the case file, go to [How to co
 
 ### 4) Solve the problem.
 
-If you have the tlmbht binary in your path environment, simply type `tlmbht cpennes2Tr.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /validation/generalDiffusion/2D/TriangleNode/ and then type `./tlmbht cpennes2Tr.tlm`. In some seconds, the calculation will be done.
+If you have the tlmbht binary in your path environment, simply type `tlmbht cpennes2Tr.tlm`. If you don't have it in your path environment, you may copy the binary to the folder /vte/generalDiffusion/2D/TriangleNode/ and then type `./tlmbht cpennes2Tr.tlm`. In some seconds, the calculation will be done.
 
 If you want to see what is going on internally, you may run tlmbht with --verbose. If you want to see how long does it take to run tlmbht, you may run it with --timing. The command to run with both is simply `tlmbht cpennes2Tr.tlm --verbose --timing`.
 
