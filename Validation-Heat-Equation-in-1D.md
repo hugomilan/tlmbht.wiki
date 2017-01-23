@@ -8,11 +8,11 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 We will consider a simple one-dimensional problem that has analytical solution. In this problem, we will include heat source and two constant temperatures boundary conditions. The problem geometry is shown below.
 
-![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem.png "Geometry of the problem")
+![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Heat_Problem.png "Geometry of the problem")
 
 We assume that the sides of the problem are considered adiabatic, that the core (T<sub>C</sub>) and the surface (T<sub>S</sub>) are at fixed temperatures. With these simplifications, our problem geometry is shown below.
 
-![Geometry of the problem simplified to 1D](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem_Simplified.png "Geometry of the problem simplified to 1D")
+![Geometry of the problem simplified to 1D](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Heat_Problem_Simplified.png "Geometry of the problem simplified to 1D")
 
 Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is line_2BC.geo. Note in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh of line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is for a material (number 10) and which tag is for boundary (number 20 and 21).
 
