@@ -8,7 +8,7 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 We will consider a simple two-dimensional problem that has analytical solution. In this problem, we will include source, two constant concentration boundary conditions, one constant flux boundary condition, and one impermeable  boundary condition. The problem geometry is shown below.
 
-![Geometry of the problem for the 2D problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Heat_Problem.png "Geometry of the problem for the 2D problem")
+![Geometry of the problem for the 2D problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/2D_Triangle_Diffusion_Problem.png "Geometry of the problem for the 2D problem")
 
 Note that we are building up on the problem description of the [validation and tutorial for Diffusion 1D.](https://github.com/hugomilan/tlmbht/wiki/Validation-Diffusion-Equation-in-1D) We assume a fixed concentration C<sub>S</sub>, a constant flux q<sup>''</sup>), and a constant core concentration (T<sub>C</sub>).
 
