@@ -1,8 +1,8 @@
 ## Welcome to the tlmbht wiki!
 
-### [Click here if you want to know why you should use tlmbht.] (https://github.com/hugomilan/tlmbht/wiki/Why-should-I-use-the-tlmbht?) 
+### [Click here if you want to know why you should use tlmbht.](https://github.com/hugomilan/tlmbht/wiki/Why-should-I-use-the-tlmbht%3F)
 
-### [Click here if you want to go through the validation and tutorial.](https://github.com/hugomilan/tlmbht/wiki/Validation-and-Tutorial)
+### [Click here if you want to go through the validation and tutorial.](https://github.com/hugomilan/tlmbht/wiki/Validations,-Tutorials,-and-Examples)
 
 ### [Click here if you want to know how to configure a case file.](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
 
