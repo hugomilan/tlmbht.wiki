@@ -8,15 +8,15 @@ We will follow the 5 steps [showed here](https://github.com/hugomilan/tlmbht/wik
 
 We will consider a simple one-dimensional problem that has analytical solution. In this problem, we will consider the diffusion of a concentration and we will include a source of concentration and two constant concentration boundary conditions. The problem geometry is shown below.
 
-![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem.png "Geometry of the problem")
+![Geometry of the problem](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Diffusion_Problem.png "Geometry of the problem")
 
 We assume that there is no flux of concentration through the sides of the problems, that the core (C<sub>C</sub>) and the surface (C<sub>S</sub>) are at fixed concentrations. With these simplifications, our problem geometry is shown below.
 
-![Geometry of the problem simplified to 1D](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Problem_Simplified.png "Geometry of the problem simplified to 1D")
+![Geometry of the problem simplified to 1D](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Diffusion_Problem_Simplified.png "Geometry of the problem simplified to 1D")
 
 Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is line_2BC.geo. Note in the script file that we choose different sizes for the points (the last value in the Points' line). This will make a mesh of line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is for a material (number 10) and which tag is for boundary (number 20 and 21).
 
-![Geometry of the problem draw in gmsh](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Geometry.png "Geometry of the problem draw in gmsh")
+![Geometry of the problem draw in gmsh](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Geometry.png "Geometry of the problem draw in gmsh")
 
 Now we are ready to create the mesh.
 
@@ -24,7 +24,7 @@ Now we are ready to create the mesh.
 
 The mesh was easily created using gmsh/Mesh/1D. The mesh file (already converted to tlmbht native mesh format) is line_2BC.tbn It contains 48 points (vertices) and 47 line segments (elements). You can also see that the line segments are shorter (the mesh is denser) near the point that we set a smaller size for the point.
 
-![Line mesh of the problem geometry](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Mesh.png "Line mesh of the problem geometry")
+![Line mesh of the problem geometry](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Mesh.png "Line mesh of the problem geometry")
 
 Now we are ready to create the description of the problem
 
@@ -54,7 +54,7 @@ This part should be as simple as opening vdiff1Li.m in Octave/Matlab and running
 
 You may note in the flux plot that the left most point has positive values while the closer points have negative values. This is because this is the point at the boundary and it represents flux going from the medium to that boundary. The negative values are representing the fluxes going into the direction of the lower concentration value boundary. Here, we observe that the core of the medium is acquiring concentration, which might not seem logical since this is the higher concentration boundary. However, we have a high intensity source (see cdiff1Li.tlm) that increases the concentration in the medium in a way that the concentration in the medium is higher than the concentration in both boundaries.
 
-![Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem](https://github.com/hugomilan/tlmbht/blob/master/src/miscellaneous/images/1D_Line_Diffusion_Result.png "Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem")
+![Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Diffusion_Result.png "Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem")
 
 
 You are not satisfied with this accuracy? Well... this is a numerical method; we will never get the same exact numbers as the analytical solution gives. Besides, this analytical solution is based on a infinity sum and, by default, the script vdiff1Li.m only considers the first 50 terms. If you insist, you can try to increase the number of terms in the analytical solution. Then, as it is true for numerical methods, you can try to increase the number of elements and/or decrease the time-step.
