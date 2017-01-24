@@ -2,9 +2,13 @@
 
 ### [Click here if you want to know why you should use tlmbht.](https://github.com/hugomilan/tlmbht/wiki/Why-should-I-use-the-tlmbht%3F)
 
-### [Click here if you want to go through the validation and tutorial.](https://github.com/hugomilan/tlmbht/wiki/Validations,-Tutorials,-and-Examples)
+### [Click here if you want to go through the validations, tutorials, and examples.](https://github.com/hugomilan/tlmbht/wiki/Validations,-Tutorials,-and-Examples)
 
 ### [Click here if you want to know how to configure a case file.](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
+
+### [Click here if you want to know how more about the TLM theory.](https://github.com/hugomilan/tlmbht/wiki/TLM-theory)
+
+### [Click here if you need help to run tlmbht in Windows.](https://github.com/hugomilan/tlmbht/wiki/Running-tlmbht-in-Windows)
 
 ## How to use the tlmbht
 
@@ -20,7 +24,7 @@ You can do this using the [Gmsh software](http://www.gmsh.info). Mesh from other
 
 ### 3) Create the description of the problem.
 
-That is, create the case.tlm file. 
+That is, create the case.tlm file. [Click here if you want to know how to configure a case file.](https://github.com/hugomilan/tlmbht/wiki/How-to-configure-a-case-file)
 
 ### 4) Solve the problem.
 
@@ -32,4 +36,4 @@ You will need other software to visualize the output. Currently supported is the
 
 ### Done!
 
-The [validation and tutorial](https://github.com/hugomilan/tlmbht/wiki/Validation-and-Tutorial) go through these 5 steps. I recommend you to go through them first to learn to tlmbht.
+The [Validations, Tutorials, and Examples](https://github.com/hugomilan/tlmbht/wiki/Validations,-Tutorials,-and-Examples) pages go through these 5 steps. I recommend you to go through them to learn to tlmbht.

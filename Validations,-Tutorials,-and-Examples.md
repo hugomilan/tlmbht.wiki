@@ -6,11 +6,11 @@ Validations for the diffusion equation, heat equation, and Pennes equation are v
 
 ### Validations
 
-1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validation-Diffusion-Equation-in-1D)
+1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validating-Diffusion-Equation-in-1D-with-line-elements)
 
-2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validation-Diffusion-Equation-in-2D)
+2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validating-Diffusion-Equation-in-2D-with-triangle-elements)
 
-3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validation-Diffusion-Equation-in-3D)
+3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validating-Diffusion-Equation-in-3D-with-tetrahedron-elements)
 
 ### Tutorials
 
@@ -24,11 +24,11 @@ Validations for the diffusion equation, heat equation, and Pennes equation are v
 
 ### Validations
 
-1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validation-Heat-Equation-in-1D)
+1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validating-Heat-Equation-in-1D-with-line-elements)
 
-2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validation-Heat-Equation-in-2D)
+2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validating-Heat-Equation-in-2D-with-triangle-elements)
 
-3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validation-Heat-Equation-in-3D)
+3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validating-Heat-Equation-in-3D-with-tetrahedron-elements)
 
 ### Tutorials
 
@@ -42,11 +42,11 @@ Validations for the diffusion equation, heat equation, and Pennes equation are v
 
 ### Validations
 
-1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-1D)
+1. [One-dimension using the element line](https://github.com/hugomilan/tlmbht/wiki/Validating-Pennes-Equation-in-1D-with-line-elements)
 
-2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-2D)
+2. [Two-dimensions using the element triangle](https://github.com/hugomilan/tlmbht/wiki/Validating-Pennes-Equation-in-2D-with-triangle-elements)
 
-3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validation-Pennes-Equation-in-3D)
+3. [Three-dimensions using the element tetrahedron](https://github.com/hugomilan/tlmbht/wiki/Validating-Pennes-Equation-in-3D-with-tetrahedron-elements)
 
 ### Tutorials
 
