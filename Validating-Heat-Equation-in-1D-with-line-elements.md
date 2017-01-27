@@ -8,11 +8,11 @@ In this validation, we will follow the 5 steps [showed here](https://github.com/
 
 We will consider a simple one-dimensional problem that has analytical solution. In this problem, we will include volumetric heat source, and two constant temperature boundary conditions (constant core temperature T<sub>C</sub>, and constant surface temperature T<sub>S</sub>). The problem geometry is shown below.
 
-![Geometry of the problem used to validate the line element for the heat equation in 1D](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Heat_Problem.png "Geometry of the problem used to validate the line element for the heat equation in 1D")
+![Geometry of the problem used to validate the line element for the heat equation in 1D](https://github.com/hugomilan/tlmbht/blob/master/docs/_includes/images/1D_Line_Heat_Problem.png "Geometry of the problem used to validate the line element for the heat equation in 1D")
 
 Now that we defined the problem, we need to draw the problem geometry using a format that tlmbht knows how to read. This was already done for you. The geometry of the problem was created using [gmsh](http://www.gmsh.info). The script file is line_2BC.geo. Note in the script file that we chose different sizes for the points (the last value in the Points' line). This will make a mesh of line elements that differ in size. You can also see in the script file that we put 'Physical tags' in the Line geometry and in the Points. We did this so that we can tell tlmbht which tag is for material (number 10) and which tag is for boundary (number 20 and 21).
 
-![Geometry of the problem draw in gmsh](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Geometry.png "Geometry of the problem draw in gmsh")
+![Geometry of the problem draw in gmsh](https://github.com/hugomilan/tlmbht/blob/master/docs/_includes/images/1D_Line_Geometry.png "Geometry of the problem draw in gmsh")
 
 Now we are ready to create the mesh.
 
@@ -20,7 +20,7 @@ Now we are ready to create the mesh.
 
 The mesh was easily created using gmsh/Mesh/1D. The mesh file (already converted to tlmbht native mesh format) is line_2BC.tbn It contains 48 points (vertices) and 47 line segments (elements). You can also see that the line segments are shorter (the mesh is denser) near the point that we set a smaller size for the point.
 
-![Line mesh of the problem geometry](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Mesh.png "Line mesh of the problem geometry")
+![Line mesh of the problem geometry](https://github.com/hugomilan/tlmbht/blob/master/docs/_includes/images/1D_Line_Mesh.png "Line mesh of the problem geometry")
 
 Now we are ready to create the description of the problem
 
@@ -110,7 +110,7 @@ This part should be as simple as opening vheat1Li.m in Octave/Matlab and running
 
 You may note in the heat flux plot that there is a left most point with positive values while all the other points have negative values. This is because this is the point at the boundary and it represents heat flux going from the medium to that boundary. The negative values are representing the heat fluxes going into the direction of the higher temperature value, which means that the medium is acquiring, and not loosing, heat, as we would expect from our problem.
 
-![Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem](https://github.com/hugomilan/tlmbht/blob/master/docs/images/1D_Line_Heat_Result.png "Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem")
+![Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem](https://github.com/hugomilan/tlmbht/blob/master/docs/_includes/images/1D_Line_Heat_Result.png "Predictions using tlmbht with lines vs. predictions using analytical solution for the 1D problem")
 
 You are not satisfied with this accuracy? Well... this is a numerical method; we will never get the same exact numbers as the analytical solution gives. Besides, this analytical solution is based on a infinity sum and, by default, the script vheat1Li.m only considers the first 50 terms. If you insist, you can try to increase the number of terms in the analytical solution. Then, as it is true for numerical methods, you can try to increase the number of elements and/or decrease the time-step. These changes will increase the computational time but also increase the accuracy.
 
